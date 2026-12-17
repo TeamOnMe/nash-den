@@ -1,0 +1,19 @@
+[Unit]
+Description=Nash Den - shared couple calendar (trainings + meals)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/nash-den
+EnvironmentFile=/etc/nash-den/env
+Environment=DEN_DB=/var/lib/nash-den/den.db
+ExecStart=/opt/nash-den/venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8022 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Наш день</title>
+<meta name="theme-color" content="#FBF7F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Наш день">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Экран ввода кода доступа (только первый раз, если открыли без ссылки) -->
+<div id="gate" class="gate hidden">
+  <div class="gate-card">
+    <div class="gate-emoji">🫶</div>
+    <h1>Наш день</h1>
+    <p>Вставьте ссылку от Тимофея — или просто код доступа из неё.</p>
+    <input id="gateKey" placeholder="Ссылка или код" autocapitalize="off" autocomplete="off" spellcheck="false">
+    <button id="gateGo">Открыть</button>
+  </div>
+</div>
+
+<!-- Кто ты -->
+<div id="whoSheet" class="sheet hidden">
+  <div class="sheet-card">
+    <h2>Кто ты?</h2>
+    <p class="muted">Так мы поймём, чью галочку ставить. Выбрать нужно один раз.</p>
+    <div class="who-choice">
+      <button class="who-btn tim" data-who="tim"><span>Т</span>Тимофей</button>
+      <button class="who-btn daria" data-who="daria"><span>Д</span>Дарья</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="brand"><span>🫶</span> Наш день</div>
+  <button id="editBtn" class="icon-btn" aria-label="Редактировать план">✏️</button>
+</header>
+
+<main>
+  <div class="datebar">
+    <button id="prevDay" class="nav" aria-label="Предыдущий день">‹</button>
+    <button id="dateWrap" class="date-wrap">
+      <span id="dateBig">Сегодня</span>
+      <span id="dateSmall">…</span>
+    </button>
+    <button id="nextDay" class="nav" aria-label="Следующий день">›</button>
+  </div>
+
+  <div class="whoami">
+    <button id="whoBtn" class="who-chip">Ты: <b id="whoName">…</b> <span class="caret">▾</span></button>
+    <span class="legend"><i class="dot tim"></i>Т&nbsp;—&nbsp;Тимофей <i class="dot daria"></i>Д&nbsp;—&nbsp;Дарья</span>
+  </div>
+
+  <section id="progress" class="progress"></section>
+
+  <section id="list"></section>
+
+  <div id="empty" class="empty hidden">
+    <div class="empty-emoji">🍳</div>
+    <p>На этот день пока ничего нет.</p>
+    <button id="copyBtn" class="ghost-btn hidden">Скопировать вчерашний план</button>
+  </div>
+
+  <div class="sync-hint" id="syncHint">Отметки видны обоим сразу — обновляется автоматически</div>
+</main>
+
+<div class="fab-wrap">
+  <button id="addBtn" class="fab">＋ Добавить</button>
+</div>
+
+<!-- Добавление -->
+<div id="addSheet" class="sheet hidden">
+  <div class="sheet-card">
+    <h2>Что добавим?</h2>
+    <div class="chips" id="chips">
+      <button data-kind="meal" data-title="Завтрак" data-t="08:30">🥣 Завтрак</button>
+      <button data-kind="meal" data-title="Обед" data-t="13:00">🍲 Обед</button>
+      <button data-kind="meal" data-title="Ужин" data-t="19:00">🍽 Ужин</button>
+      <button data-kind="meal" data-title="Перекус" data-t="16:00">🍎 Перекус</button>
+      <button data-kind="workout" data-title="Тренировка" data-t="19:30">🏋️ Тренировка</button>
+      <button data-kind="workout" data-title="Зарядка" data-t="07:30">🤸 Зарядка</button>
+    </div>
+    <label class="field">Название
+      <input id="fTitle" maxlength="80" placeholder="Например: овсянка с ягодами" autocomplete="off">
+    </label>
+    <label class="field">Время (можно не указывать)
+      <input id="fTime" type="time">
+    </label>
+    <div class="row-btns">
+      <button id="cancelAdd" class="ghost-btn">Отмена</button>
+      <button id="saveAdd" class="primary-btn">Добавить</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
